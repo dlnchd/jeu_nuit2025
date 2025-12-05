@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Champ de Saisie - Défi</title>
+        
+        
+    
+</head>
+<body>
+    <div class="warning-overlay" id="warningOverlay">
+        <div class="warning-content">
+            <h2>⚠️ AVERTISSEMENT ⚠️</h2>
+            <p>Vous êtes sur le point d'accéder à un champ de saisie conçu pour être volontairement frustrant et difficile à utiliser.</p>
+            <p>Votre mission : Saisir votre adresse email complète.</p>
+            <p><strong>Bonne chance !</strong></p>
+            <button class="warning-button" onclick="closeWarning()">J'ACCEPTE LE DÉFI</button>
+        </div>
+    </div>
+    
+    <div class="timer" id="timer">00:00</div>
+    
+    <div class="header">
+        <h1>SYSTÈME DE SAISIE ALPHA-7</h1>
+        <div class="instructions">
+            Objectif : Saisir votre adresse email complète<br>
+            Le champ se déplace, les caractères s'inversent, et vous devez utiliser les boutons dans un ordre spécifique.
+        </div>
+    </div>
+    
+    <div class="field-container">
+        <div class="field-label">ADRESSE EMAIL REQUISE</div>
+        <div class="input-wrapper" id="inputWrapper">
+            <div class="character-display" id="charDisplay">?</div>
+            <input 
+                type="text" 
+                id="frustratingInput" 
+                placeholder="Saisissez votre email..."
+                autocomplete="off"
+                spellcheck="false"
+            >
+        </div>
+    </div>
+    
+    <div class="status" id="status"></div>
+    
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    
+    <div class="button-grid" id="buttonGrid"></div>
+    
+    <script src="main.js">
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px #00ff00;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.3; }
+}
+
+.instructions {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 30px;
+    text-align: center;
+    max-width: 600px;
+}
+
+.field-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px 0;
+}
+
+.field-label {
+    margin-bottom: 15px;
+    font-size: 16px;
+    color: #00ff00;
+    text-align: center;
+}
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    border: 3px dashed #00ff00;
+    border-radius: 10px;
+    background: rgba(0, 255, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.input-wrapper.moving {
+    animation: shake 0.1s infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-2px, 2px) rotate(-0.5deg); }
+    50% { transform: translate(2px, -2px) rotate(0.5deg); }
+    75% { transform: translate(-2px, -2px) rotate(0.5deg); }
+}
+
+#frustratingInput {
+    width: 90%;
+    height: 50px;
+    background: transparent;
+    border: 2px solid #00ff00;
+    color: #00ff00;
+    font-size: 20px;
+    font-family: 'Courier New', monospace;
+    padding: 10px;
+    text-align: center;
+    letter-spacing: 3px;
+    outline: none;
+    position: relative;
+    z-index: 10;
+}
+
+#frustratingInput::placeholder {
+    color: #004400;
+}
+
+.character-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    color: #00ff00;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.3;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+    50% { transform: translate(-50%, -50%) translateY(-20px); }
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 30px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.char-button {
+    background: #1a1a1a;
+    border: 2px solid #00ff00;
+    color: #00ff00;
+    padding: 15px;
+    font-size: 18px;
+    font-family: 'Courier New', monospace;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.char-button:hover {
+    background: #00ff00;
+    color: #1a1a1a;
+    box-shadow: 0 0 20px #00ff00;
+}
+
+.char-button:active {
+    transform: scale(0.9);
+}
+
+.char-button.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.progress-bar {
+    width: 100%;
+    max-width: 600px;
+    height: 10px;
+    background: #333;
+    border: 1px solid #00ff00;
+    margin-top: 20px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #00ff00;
+    width: 0%;
+    transition: width 0.3s;
+    box-shadow: 0 0 10px #00ff00;
+}
+
+.status {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+.timer {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+    color: #ff0000;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+.warning-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    flex-direction: column;
+}
+
+.warning-content {
+    background: #1a1a1a;
+    border: 3px solid #ff0000;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 500px;
+    color: #ff0000;
+}
+
+.warning-content h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.warning-content p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.warning-button {
+    background: #ff0000;
+    color: #1a1a1a;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+}
+
+.hidden {
+    display: none;
+}
